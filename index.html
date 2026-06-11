@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PDF Compressor — сжатие PDF в браузере</title>
+<meta name="description" content="Сжатие PDF-файлов прямо в браузере. Без загрузки на сервер — все данные остаются на вашем устройстве." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <h1>PDF Compressor</h1>
+      <p class="lead">
+        Сжимайте PDF-документы прямо в браузере. Файлы <strong>не загружаются на сервер</strong> —
+        вся обработка происходит на вашем устройстве, поэтому данные остаются приватными.
+      </p>
+    </header>
+
+    <section class="how">
+      <h2>Как это работает</h2>
+      <ol>
+        <li>Перетащите файлы в зону ниже или нажмите «Выбрать файлы» (до 10 документов за раз).</li>
+        <li>Выберите уровень сжатия — чем сильнее, тем меньше размер и ниже качество.</li>
+        <li>Нажмите «Сжать». Каждая страница пере-рендерится и пережимается — это особенно эффективно для сканов.</li>
+        <li>Скачайте готовый файл. К имени добавляется «compressed».</li>
+      </ol>
+      <p class="note">
+        Сжатие выполняется через повторный рендер страниц в изображение, поэтому выделяемый текст
+        в результате становится «картинкой». Для сканированных документов это идеально; для текстовых
+        PDF используйте уровень «Лёгкое».
+      </p>
+    </section>
+
+    <section
+      id="drop"
+      class="drop"
+      tabindex="0"
+      role="button"
+      aria-label="Зона для перетаскивания файлов">
+      <div class="drop-inner">
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+          <path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"
+            fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-title">Перетащите PDF сюда</p>
+        <p class="drop-sub">или</p>
+        <button type="button" id="pick" class="btn">Выбрать файлы</button>
+        <input type="file" id="file" accept="application/pdf" multiple hidden />
+        <p class="drop-limit">Максимум 10 файлов</p>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label for="level" class="level-label">Уровень сжатия</label>
+      <select id="level" class="level">
+        <option value="light">Лёгкое — лучшее качество</option>
+        <option value="medium" selected>Среднее — рекомендуется</option>
+        <option value="strong">Сильное — минимальный размер</option>
+      </select>
+      <button type="button" id="run" class="btn btn-primary" disabled>Сжать</button>
+    </section>
+
+    <ul id="list" class="list" aria-live="polite"></ul>
+
+    <footer class="foot">
+      <p>Работает офлайн после загрузки страницы. Открытый код · GitHub Pages.</p>
+    </footer>
+  </main>
+
+  <!-- pdf.js (рендер) и jsPDF (сборка) с CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+:root {
+  --bg: #fafafa;
+  --fg: #1a1a1a;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #111111;
+  --ok: #16a34a;
+  --err: #dc2626;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 20px 80px;
+}
+
+.head h1 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.lead {
+  font-size: 17px;
+  color: var(--muted);
+  margin: 0;
+}
+.lead strong { color: var(--fg); }
+
+.how {
+  margin: 40px 0 32px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.how h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.how ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.how li { margin: 6px 0; }
+.note {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.drop {
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: 44px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  outline: none;
+}
+.drop:hover, .drop:focus-visible { border-color: #9ca3af; }
+.drop.drag { border-color: var(--accent); background: #f4f4f5; }
+.drop svg { color: var(--muted); margin-bottom: 8px; }
+.drop-title { font-size: 18px; font-weight: 600; margin: 4px 0; }
+.drop-sub { color: var(--muted); margin: 4px 0; font-size: 14px; }
+.drop-limit { color: var(--muted); font-size: 13px; margin: 14px 0 0; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 8px;
+  flex-wrap: wrap;
+}
+.level-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.level {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .15s, opacity .15s;
+}
+.btn:hover { background: #f4f4f5; }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover { background: #000; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.list { list-style: none; margin: 20px 0 0; padding: 0; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.item-info { flex: 1; min-width: 0; }
+.item-name {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.item-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.item-meta .ok { color: var(--ok); }
+.item-meta .err { color: var(--err); }
+.item-bar {
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.item-bar > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width .2s;
+}
+.item-act { flex-shrink: 0; }
+.dl {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+.dl:hover { background: #f4f4f5; }
+.remove {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 8px;
+}
+.remove:hover { color: var(--err); }
+
+.foot {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
